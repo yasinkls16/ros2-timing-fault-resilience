@@ -1,0 +1,11 @@
+# ROS 2 disindaki Python bagimliliklari.
+# Onerilen kurulum: `pixi install` (pixi.toml hem ROS 2 Jazzy'yi hem bunlari kurar; Windows ve Linux).
+# Yerel bir ROS 2 Jazzy kurulumu (Ubuntu 24.04) kullaniliyorsa:  pip install -r requirements.txt
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.8
+pandas>=2.1
+psutil>=5.9
+PyYAML>=6.0
+pillow>=10.0
+pytest>=8.0

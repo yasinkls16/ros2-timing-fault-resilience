@@ -1,0 +1,27 @@
+{
+ "scenario": {
+  "waypoint_count": 3,
+  "duration_max": 100,
+  "name": "central_single__r3",
+  "mode": "central",
+  "executor": "single"
+ },
+ "name": "central_single__r3",
+ "mode": "central",
+ "platform": "Windows-11-10.0.26200-SP0",
+ "python": "3.12.16",
+ "cpu_count": 20,
+ "rmw": "rmw_fastrtps_cpp",
+ "t_launch_ns": 1794742980195607000,
+ "shm_cleaned": 0,
+ "startup_restarts": 0,
+ "result": "done",
+ "mission": {
+  "state": "done",
+  "idx": 3,
+  "n": 3,
+  "elapsed": 34.7,
+  "t_start": 1794742988242499700
+ },
+ "wall_s": 42.84
+}

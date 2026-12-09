@@ -1,0 +1,13 @@
+sim:
+  ros__parameters:
+    publish_viz: false
+mission:
+  ros__parameters:
+    waypoint_count: 3
+    autostart: false
+localization:
+  ros__parameters:
+    publish_tf: false
+perception:
+  ros__parameters:
+    proc_delay_ms: 60.0

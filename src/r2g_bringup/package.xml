@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>r2g_bringup</name>
+  <version>1.0.0</version>
+  <description>Launch dosyalari, parametreler ve RViz ayarlari</description>
+  <maintainer email="noreply@example.com">Grup G02</maintainer>
+  <license>MIT</license>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>diagnostic_msgs</exec_depend>
+  <exec_depend>visualization_msgs</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>r2g_core</exec_depend>
+  <exec_depend>r2g_chaos</exec_depend>
+  <exec_depend>r2g_sim</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

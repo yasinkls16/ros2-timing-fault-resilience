@@ -1,0 +1,38 @@
+{
+ "scenario": {
+  "waypoint_count": 3,
+  "duration_max": 100,
+  "name": "kill_guard_nowatchdog__r1",
+  "mode": "distributed",
+  "faults": [
+   {
+    "t": 20.0,
+    "action": "kill",
+    "node": "guard"
+   },
+   {
+    "t": 25.0,
+    "action": "start",
+    "node": "guard"
+   }
+  ]
+ },
+ "name": "kill_guard_nowatchdog__r1",
+ "mode": "distributed",
+ "platform": "Windows-11-10.0.26200-SP0",
+ "python": "3.12.16",
+ "cpu_count": 20,
+ "rmw": "rmw_fastrtps_cpp",
+ "t_launch_ns": 1794747313487120300,
+ "shm_cleaned": 36,
+ "startup_restarts": 0,
+ "result": "done",
+ "mission": {
+  "state": "done",
+  "idx": 3,
+  "n": 3,
+  "elapsed": 44.1,
+  "t_start": 1794747322415870200
+ },
+ "wall_s": 53.27
+}

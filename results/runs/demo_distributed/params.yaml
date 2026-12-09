@@ -1,0 +1,10 @@
+sim:
+  ros__parameters:
+    publish_viz: false
+mission:
+  ros__parameters:
+    waypoint_count: 0
+    autostart: false
+localization:
+  ros__parameters:
+    publish_tf: false

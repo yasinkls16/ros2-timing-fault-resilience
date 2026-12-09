@@ -1,0 +1,23 @@
+sim:
+  ros__parameters:
+    publish_viz: false
+mission:
+  ros__parameters:
+    waypoint_count: 3
+    autostart: false
+localization:
+  ros__parameters:
+    publish_tf: false
+link:
+  ros__parameters:
+    relays:
+    - /scan|/edge/scan|sensor_msgs/msg/LaserScan|up|sensor|1
+    - /pose|/edge/pose|geometry_msgs/msg/PoseWithCovarianceStamped|up|sensor|2
+    - /goal|/edge/goal|geometry_msgs/msg/PoseStamped|up|latched|3
+    - /edge/landmarks|/landmarks|geometry_msgs/msg/PoseArray|down|sensor|1
+    - /edge/front_clearance|/front_clearance|sensor_msgs/msg/Range|down|sensor|2
+    - /edge/plan|/plan|nav_msgs/msg/Path|down|latched|3
+    up.delay_ms: 20.0
+    down.delay_ms: 20.0
+    up.loss: 0.6
+    down.loss: 0.6

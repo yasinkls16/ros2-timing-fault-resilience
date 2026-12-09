@@ -1,0 +1,17 @@
+# ortam / derleme
+.pixi/
+build/
+install/
+log/
+__pycache__/
+*.pyc
+.pytest_cache/
+# gecici deney dosyalari
+results/tmp/
+results/_scenario_tmp.yaml
+results/suite.log
+# ham olcum kayitlari (dugum basina CSV, ~60 MB): "pixi run suite" ile yeniden uretilir
+results/runs/**/*.csv
+!results/runs/**/events.csv
+results/runs/**/logs/
+results/runs/**/ckpt_*.json

@@ -1,0 +1,81 @@
+# Varsayilan parametreler (dugum adina gore). Deney senaryolari bunlarin uzerine yazar.
+sim:
+  ros__parameters:
+    physics_hz: 100.0
+    scan_hz: 10.0
+    odom_hz: 50.0
+    beams: 360
+    max_range: 8.0
+    v_max: 1.0
+    w_max: 1.6
+    cmd_timeout_ms: 0.0        # motor surucusu gozcusu (0: kapali). Guard cokmesine karsi ikinci hat.
+    odom_scale_err: 0.03
+    odom_gyro_bias: 0.006
+    publish_viz: true
+
+perception:
+  ros__parameters:
+    scan_reliable: false       # sensor verisi: BEST_EFFORT + KEEP_LAST(1) -> her zaman en taze tarama
+    scan_depth: 1
+    proc_delay_ms: 0.0         # yapay islem yuku (agir algilama modeli taklidi)
+
+localization:
+  ros__parameters:
+    publish_every: 2           # 50 Hz odometri -> 25 Hz konum yayini
+    max_meas_age_ms: 3500.0    # bundan eski reflektor gozlemi reddedilir
+    publish_tf: true
+
+mapping:
+  ros__parameters:
+    resolution: 0.1
+    publish_hz: 2.0
+    sync_tol_ms: 120.0         # tarama-konum zaman eslestirme toleransi
+    max_pose_sigma: 0.6        # konum bu kadar belirsizse haritaya yazma
+
+planner:
+  ros__parameters:
+    replan_hz: 1.0
+    inflate_m: 0.40
+
+controller:
+  ros__parameters:
+    rate_hz: 20.0
+    v_max: 1.0
+    w_max: 1.6
+    deadline_ms: 100.0         # DDS: sunulan deadline (>= 10 Hz komut sozu)
+    lease_ms: 400.0            # DDS: sunulan liveliness kira suresi
+
+guard:
+  ros__parameters:
+    enabled: true
+    rate_hz: 20.0
+    use_arrival_checks: true   # 1) varis gozcusu
+    use_age_checks: true       # 2) veri yasi kontrolu
+    use_qos_events: true       # 3) DDS deadline / liveliness olaylari
+    use_proximity: true        # fren mesafesi sinirlayici (ham lidar)
+    deadline_ms: 150.0         # DDS: istenen deadline
+    lease_ms: 500.0
+    cmd_arrival_warn_ms: 200.0
+    cmd_arrival_stop_ms: 450.0
+    cmd_age_warn_ms: 300.0
+    cmd_age_stop_ms: 700.0
+    scan_arrival_stop_ms: 450.0
+    scan_age_warn_ms: 350.0
+    scan_age_stop_ms: 800.0
+    pose_sigma_warn_m: 0.45
+    pose_sigma_stop_m: 1.20
+    recover_hold_s: 1.0
+    v_degraded: 0.35
+    a_brake: 1.0
+
+mission:
+  ros__parameters:
+    goal_tol: 0.35
+    warmup_s: 6.0              # dugumlerin birbirini kesfetmesi icin (Fast DDS'te ~3 s surebilir)
+    autostart: true
+    waypoint_count: 0          # 0: tum yol noktalari
+
+monitor:
+  ros__parameters:
+    print_table: false
+    node_timeout_s: 1.0

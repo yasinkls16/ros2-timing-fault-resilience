@@ -1,0 +1,28 @@
+{
+ "scenario": {
+  "waypoint_count": 3,
+  "duration_max": 100,
+  "name": "cyclonedds_ungated__r1",
+  "mode": "distributed",
+  "gate_start": false,
+  "rmw": "rmw_cyclonedds_cpp"
+ },
+ "name": "cyclonedds_ungated__r1",
+ "mode": "distributed",
+ "platform": "Windows-11-10.0.26200-SP0",
+ "python": "3.12.16",
+ "cpu_count": 20,
+ "rmw": "rmw_cyclonedds_cpp",
+ "t_launch_ns": 1794748674188570200,
+ "shm_cleaned": 0,
+ "startup_restarts": 0,
+ "result": "done",
+ "mission": {
+  "state": "done",
+  "idx": 3,
+  "n": 3,
+  "elapsed": 35.2,
+  "t_start": 1794748678743423800
+ },
+ "wall_s": 39.86
+}

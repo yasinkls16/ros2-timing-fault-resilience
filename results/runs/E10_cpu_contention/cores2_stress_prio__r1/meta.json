@@ -1,0 +1,52 @@
+{
+ "scenario": {
+  "waypoint_count": 3,
+  "duration_max": 100,
+  "name": "cores2_stress_prio__r1",
+  "mode": "distributed",
+  "affinity": [
+   2,
+   3
+  ],
+  "affinity_nodes": {
+   "sim": [
+    0,
+    1
+   ],
+   "monitor": [
+    0,
+    1
+   ]
+  },
+  "priority": {
+   "guard": "high",
+   "controller": "high",
+   "localization": "high"
+  },
+  "faults": [
+   {
+    "t": 3.0,
+    "action": "stress",
+    "procs": 6
+   }
+  ]
+ },
+ "name": "cores2_stress_prio__r1",
+ "mode": "distributed",
+ "platform": "Windows-11-10.0.26200-SP0",
+ "python": "3.12.16",
+ "cpu_count": 20,
+ "rmw": "rmw_fastrtps_cpp",
+ "t_launch_ns": 1794749295968445900,
+ "shm_cleaned": 0,
+ "startup_restarts": 0,
+ "result": "done",
+ "mission": {
+  "state": "done",
+  "idx": 3,
+  "n": 3,
+  "elapsed": 35.5,
+  "t_start": 1794749307182356400
+ },
+ "wall_s": 46.94
+}

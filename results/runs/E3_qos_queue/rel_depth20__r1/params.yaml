@@ -1,0 +1,17 @@
+sim:
+  ros__parameters:
+    publish_viz: false
+    scan_reliable: true
+    scan_depth: 20
+mission:
+  ros__parameters:
+    waypoint_count: 3
+    autostart: false
+localization:
+  ros__parameters:
+    publish_tf: false
+perception:
+  ros__parameters:
+    proc_delay_ms: 130.0
+    scan_reliable: true
+    scan_depth: 20

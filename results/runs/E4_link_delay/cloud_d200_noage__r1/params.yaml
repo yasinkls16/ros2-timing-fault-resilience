@@ -1,0 +1,25 @@
+sim:
+  ros__parameters:
+    publish_viz: false
+mission:
+  ros__parameters:
+    waypoint_count: 3
+    autostart: false
+localization:
+  ros__parameters:
+    publish_tf: false
+controller:
+  ros__parameters:
+    cmd_topic: /edge/cmd_vel_nav
+link:
+  ros__parameters:
+    relays:
+    - /scan|/edge/scan|sensor_msgs/msg/LaserScan|up|sensor|1
+    - /odom|/edge/odom|nav_msgs/msg/Odometry|up|sensor|2
+    - /edge/cmd_vel_nav|/cmd_vel_nav|geometry_msgs/msg/TwistStamped|down|cmd|3
+    - /pose|/onboard/pose|geometry_msgs/msg/PoseWithCovarianceStamped|down|sensor|1
+    up.delay_ms: 200.0
+    down.delay_ms: 200.0
+guard:
+  ros__parameters:
+    use_age_checks: false

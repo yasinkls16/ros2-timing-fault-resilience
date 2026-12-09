@@ -1,0 +1,159 @@
+{
+ "name": "cloud_d400_noage__r1",
+ "mode": "split_cloud",
+ "rmw": "rmw_fastrtps_cpp",
+ "result": "timeout",
+ "mission_success": false,
+ "mission_time_s": 100.01,
+ "waypoints_reached": 1,
+ "waypoints_total": 3,
+ "collisions": 0,
+ "min_clearance_m": 0.222,
+ "path_len_m": 29.71,
+ "mean_speed": 0.297,
+ "loop_age_ms_n": 2001,
+ "loop_age_ms_mean": 838.133,
+ "loop_age_ms_p50": 834.867,
+ "loop_age_ms_p95": 895.197,
+ "loop_age_ms_p99": 896.536,
+ "loop_age_ms_max": 897.421,
+ "cmd_arrival_jitter_ms_n": 2000,
+ "cmd_arrival_jitter_ms_mean": 0.574,
+ "cmd_arrival_jitter_ms_p50": 0.468,
+ "cmd_arrival_jitter_ms_p95": 1.476,
+ "cmd_arrival_jitter_ms_p99": 1.873,
+ "cmd_arrival_jitter_ms_max": 2.145,
+ "ctrl_jitter_ms_n": 2001,
+ "ctrl_jitter_ms_mean": 0.585,
+ "ctrl_jitter_ms_p50": 0.513,
+ "ctrl_jitter_ms_p95": 1.414,
+ "ctrl_jitter_ms_p99": 1.8,
+ "ctrl_jitter_ms_max": 2.159,
+ "scan_rx_age_ms_n": 1000,
+ "scan_rx_age_ms_mean": 399.913,
+ "scan_rx_age_ms_p50": 400.06,
+ "scan_rx_age_ms_p95": 406.802,
+ "scan_rx_age_ms_p99": 407.812,
+ "scan_rx_age_ms_max": 409.712,
+ "percep_out_age_ms_n": 1000,
+ "percep_out_age_ms_mean": 400.45,
+ "percep_out_age_ms_p50": 400.649,
+ "percep_out_age_ms_p95": 407.363,
+ "percep_out_age_ms_p99": 408.375,
+ "percep_out_age_ms_max": 410.309,
+ "scan_processed_hz": 10.0,
+ "loc_err_rms_m": 0.0242,
+ "loc_err_max_m": 0.1631,
+ "lm_age_ms_n": 1000,
+ "lm_age_ms_mean": 400.673,
+ "lm_age_ms_p50": 400.885,
+ "lm_age_ms_p95": 407.652,
+ "lm_age_ms_p99": 408.72,
+ "lm_age_ms_max": 415.05,
+ "lm_rejected_old": 0,
+ "map_scans_used": 1000,
+ "map_scans_skipped": 0,
+ "plan_ms_n": 102,
+ "plan_ms_mean": 6.776,
+ "plan_ms_p50": 4.325,
+ "plan_ms_p95": 16.159,
+ "plan_ms_p99": 20.339,
+ "plan_ms_max": 20.8,
+ "first_plan_delay_ms": 4.7,
+ "startup_stall_ms": 1.5,
+ "guard_nominal_pct": 100.0,
+ "guard_degraded_pct": 0.0,
+ "guard_safe_stop_pct": 0.0,
+ "guard_transitions": 0,
+ "qos_deadline_events": 0,
+ "topics": {
+  "/cmd_vel": {
+   "hz": 20.0,
+   "age_ms": 838.13,
+   "age_p95_ms": 887.59,
+   "jitter_ms": 6.25
+  },
+  "/cmd_vel_nav": {
+   "hz": 20.0,
+   "age_ms": 820.71,
+   "age_p95_ms": 838.76,
+   "jitter_ms": 6.42
+  },
+  "/landmarks": {
+   "hz": 10.0,
+   "age_ms": 400.78,
+   "age_p95_ms": 406.96,
+   "jitter_ms": 8.17
+  },
+  "/map": {
+   "hz": 2.0,
+   "age_ms": 491.01,
+   "age_p95_ms": 491.39,
+   "jitter_ms": 0.0
+  },
+  "/odom": {
+   "hz": 50.0,
+   "age_ms": 0.41,
+   "age_p95_ms": 0.57,
+   "jitter_ms": 7.07
+  },
+  "/plan": {
+   "hz": 1.01,
+   "age_ms": 436.91,
+   "age_p95_ms": 436.92,
+   "jitter_ms": 2.81
+  },
+  "/pose": {
+   "hz": 24.99,
+   "age_ms": 400.46,
+   "age_p95_ms": 407.19,
+   "jitter_ms": 7.84
+  },
+  "/scan": {
+   "hz": 10.0,
+   "age_ms": 0.35,
+   "age_p95_ms": 0.52,
+   "jitter_ms": 7.6
+  },
+  "/scan_filtered": {
+   "hz": 10.0,
+   "age_ms": 400.46,
+   "age_p95_ms": 406.61,
+   "jitter_ms": 8.17
+  }
+ },
+ "cpu_total_pct": 47.8,
+ "rss_total_mb": 748.8,
+ "cpu_by_node": {
+  "controller": 1.8,
+  "guard": 2.4,
+  "link": 20.0,
+  "localization": 1.5,
+  "mapping": 0.8,
+  "mission": 1.3,
+  "monitor": 8.7,
+  "perception": 0.4,
+  "planner": 1.8,
+  "sim": 9.1
+ },
+ "n_processes": 10,
+ "link": {
+  "down": {
+   "delay_ms": 400.0,
+   "in": 4500,
+   "out": 4500,
+   "dropped": 0,
+   "kbps": 85.0,
+   "backlog_max_kb": 0.0
+  },
+  "up": {
+   "delay_ms": 400.0,
+   "in": 6000,
+   "out": 6000,
+   "dropped": 0,
+   "kbps": 525.1,
+   "backlog_max_kb": 0.0
+  }
+ },
+ "faults": []
+}

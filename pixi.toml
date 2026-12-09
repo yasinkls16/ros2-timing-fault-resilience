@@ -1,0 +1,34 @@
+[workspace]
+name = "ros2-distributed-guard"
+description = "Distributed ROS 2 Robotics with Timing and Fault Resilience (Konu 24)"
+channels = ["https://prefix.dev/robostack-jazzy", "conda-forge"]
+platforms = ["win-64", "linux-64"]
+
+[dependencies]
+python = "3.12.*"
+ros-jazzy-ros-base = "*"
+ros-jazzy-rviz2 = "*"
+ros-jazzy-rmw-cyclonedds-cpp = "*"
+ros-jazzy-rmw-fastrtps-cpp = "*"
+ros-jazzy-diagnostic-msgs = "*"
+ros-jazzy-visualization-msgs = "*"
+ros-jazzy-nav-msgs = "*"
+ros-jazzy-tf2-ros = "*"
+colcon-common-extensions = "*"
+numpy = "*"
+scipy = "*"
+matplotlib = "*"
+pandas = "*"
+psutil = "*"
+pyyaml = "*"
+pillow = "*"
+pytest = "*"
+
+[tasks]
+build = "colcon build --base-paths src simulation"
+test = "python -m pytest -q tests"
+demo = "python scripts/run_experiment.py --scenario scenarios/demo_distributed.yaml"
+suite = "python scripts/run_suite.py"
+analyze = "python scripts/analyze.py"
+launch = "python scripts/launch.py"          # ros2 launch r2g_bringup r2g.launch.py (once: pixi run build)
+qos-bench = "python scripts/qos_bench.py"

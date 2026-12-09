@@ -1,0 +1,69 @@
+# Fabrika / depo ortami. Birimler metre; orijin sol-alt kose; dikdortgen = [x, y, genislik, yukseklik]
+name: factory
+size: [24.0, 14.0]
+resolution: 0.05
+
+# Onceden bilinen kat plani (duvarlar + raflar)
+static:
+  - [0.0, 0.0, 24.0, 0.2]      # alt duvar
+  - [0.0, 13.8, 24.0, 0.2]     # ust duvar
+  - [0.0, 0.0, 0.2, 14.0]      # sol duvar
+  - [23.8, 0.0, 0.2, 14.0]     # sag duvar
+  - [4.0, 3.5, 6.0, 1.0]       # raf A1
+  - [4.0, 6.5, 6.0, 1.0]       # raf A2
+  - [4.0, 9.5, 6.0, 1.0]       # raf A3
+  - [14.0, 3.5, 6.0, 1.0]      # raf B1
+  - [14.0, 6.5, 6.0, 1.0]      # raf B2
+  - [14.0, 9.5, 6.0, 1.0]      # raf B3
+
+# Kat planinda OLMAYAN sabit engeller (birakilmis paletler) - robot bunlari haritalama ile kesfeder
+unknown:
+  - [6.4, 4.5, 0.6, 0.6]       # A1-A2 koridorunu daraltan palet
+  - [15.0, 7.5, 1.0, 2.0]      # B2-B3 koridorunu tamamen kapatan palet yigini
+
+# Hareketli engel: orta koridorda gidip gelen yuk arabasi
+dynamic:
+  - {size: [0.7, 0.7], path: [[12.0, 2.2], [12.0, 11.8]], speed: 0.45}
+
+# Reflektor direkleri (lokalizasyon icin bilinen yer isaretleri)
+landmarks:
+  - [0.34, 2.0]
+  - [0.34, 7.0]
+  - [0.34, 12.0]
+  - [23.66, 2.0]
+  - [23.66, 7.0]
+  - [23.66, 12.0]
+  - [6.0, 0.34]
+  - [12.0, 0.34]
+  - [18.0, 0.34]
+  - [6.0, 13.66]
+  - [12.0, 13.66]
+  - [18.0, 13.66]
+  - [3.86, 4.0]
+  - [3.86, 10.0]
+  - [10.14, 7.0]
+  - [13.86, 7.0]
+  - [20.14, 4.0]
+  - [20.14, 10.0]
+  - [5.0, 4.64]
+  - [9.0, 6.36]
+  - [5.0, 7.64]
+  - [9.0, 9.36]
+  - [19.0, 4.64]
+  - [15.0, 6.36]
+  - [19.0, 7.64]
+  - [18.0, 9.36]
+  - [7.0, 3.36]
+  - [17.0, 3.36]
+  - [7.0, 10.64]
+  - [17.0, 10.64]
+
+start: [2.0, 2.0, 0.0]
+
+# Gorev: malzeme alma/birakma noktalarini sirayla ziyaret et
+waypoints:
+  - [8.5, 5.5]      # A1-A2 koridoru (daralan gecitten sonra)
+  - [18.0, 8.5]     # B2-B3 koridoru (sol girisi kapali -> yeniden planlama)
+  - [21.8, 12.2]    # sag ust teslim noktasi
+  - [2.0, 12.0]     # sol ust
+  - [2.0, 2.0]      # baslangica donus

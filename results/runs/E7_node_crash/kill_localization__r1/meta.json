@@ -1,0 +1,38 @@
+{
+ "scenario": {
+  "waypoint_count": 3,
+  "duration_max": 100,
+  "name": "kill_localization__r1",
+  "mode": "distributed",
+  "faults": [
+   {
+    "t": 20.0,
+    "action": "kill",
+    "node": "localization"
+   },
+   {
+    "t": 25.0,
+    "action": "start",
+    "node": "localization"
+   }
+  ]
+ },
+ "name": "kill_localization__r1",
+ "mode": "distributed",
+ "platform": "Windows-11-10.0.26200-SP0",
+ "python": "3.12.16",
+ "cpu_count": 20,
+ "rmw": "rmw_fastrtps_cpp",
+ "t_launch_ns": 1794746968595342900,
+ "shm_cleaned": 36,
+ "startup_restarts": 1,
+ "result": "done",
+ "mission": {
+  "state": "done",
+  "idx": 3,
+  "n": 3,
+  "elapsed": 42.9,
+  "t_start": 1794746985631989100
+ },
+ "wall_s": 60.38
+}

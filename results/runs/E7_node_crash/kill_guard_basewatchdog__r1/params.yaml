@@ -1,0 +1,11 @@
+sim:
+  ros__parameters:
+    publish_viz: false
+    cmd_timeout_ms: 300.0
+mission:
+  ros__parameters:
+    waypoint_count: 3
+    autostart: false
+localization:
+  ros__parameters:
+    publish_tf: false

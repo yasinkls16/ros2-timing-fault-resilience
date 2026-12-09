@@ -1,0 +1,25 @@
+{
+ "scenario": {
+  "name": "demo_distributed",
+  "mode": "distributed",
+  "duration_max": 200
+ },
+ "name": "demo_distributed",
+ "mode": "distributed",
+ "platform": "Windows-11-10.0.26200-SP0",
+ "python": "3.12.16",
+ "cpu_count": 20,
+ "rmw": "rmw_fastrtps_cpp",
+ "t_launch_ns": 1794749795802166400,
+ "shm_cleaned": 0,
+ "startup_restarts": 0,
+ "result": "done",
+ "mission": {
+  "state": "done",
+  "idx": 5,
+  "n": 5,
+  "elapsed": 66.2,
+  "t_start": 1794749804664699200
+ },
+ "wall_s": 75.08
+}

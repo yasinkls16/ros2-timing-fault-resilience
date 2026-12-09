@@ -1,0 +1,151 @@
+# Deney paketi. `pixi run suite` hepsini sirayla kosturur; `--only E7` tek deneyi kosturur.
+# Her kosu: results/runs/<deney>/<kosu>__r<tekrar>/  (ham CSV + summary.json + grafikler)
+defaults: {waypoint_count: 3, duration_max: 100}
+
+experiments:
+
+  E1_deployment:
+    title: "Merkezi ve dagitik yerlesimlerin karsilastirilmasi (hatasiz)"
+    repeats: 3
+    runs:
+      - {name: central_single, mode: central, executor: single}
+      - {name: central_multi, mode: central, executor: multi, threads: 4}
+      - {name: distributed, mode: distributed}
+      - {name: split_edge, mode: split_edge, link: {up.delay_ms: 20.0, down.delay_ms: 20.0, up.jitter_ms: 5.0, down.jitter_ms: 5.0}}
+      - {name: split_cloud, mode: split_cloud, link: {up.delay_ms: 20.0, down.delay_ms: 20.0, up.jitter_ms: 5.0, down.jitter_ms: 5.0}}
+
+  E2_compute_load:
+    title: "Agir algilama yuku altinda zamanlama: tek surec ve cok surec"
+    repeats: 2
+    runs:
+      - {name: central_single_load0, mode: central, executor: single}
+      - {name: central_single_load60, mode: central, executor: single, params: {perception: {proc_delay_ms: 60.0}}}
+      - {name: central_single_load120, mode: central, executor: single, params: {perception: {proc_delay_ms: 120.0}}}
+      - {name: central_multi_load60, mode: central, executor: multi, params: {perception: {proc_delay_ms: 60.0}}}
+      - {name: central_multi_load120, mode: central, executor: multi, params: {perception: {proc_delay_ms: 120.0}}}
+      - {name: distributed_load0, mode: distributed}
+      - {name: distributed_load60, mode: distributed, params: {perception: {proc_delay_ms: 60.0}}}
+      - {name: distributed_load120, mode: distributed, params: {perception: {proc_delay_ms: 120.0}}}
+
+  E3_qos_queue:
+    title: "QoS: guvenilirlik ve kuyruk derinliginin yavas abonedeki gercek etkisi"
+    repeats: 1
+    runs:
+      - {name: be_depth1, mode: distributed, params: {perception: {proc_delay_ms: 130.0, scan_reliable: false, scan_depth: 1}}}
+      - {name: be_depth5, mode: distributed, params: {perception: {proc_delay_ms: 130.0, scan_reliable: false, scan_depth: 5}}}
+      - {name: be_depth20, mode: distributed, params: {perception: {proc_delay_ms: 130.0, scan_reliable: false, scan_depth: 20}}}
+      - {name: rel_depth1, mode: distributed, params: {perception: {proc_delay_ms: 130.0, scan_reliable: true, scan_depth: 1}, sim: {scan_reliable: true, scan_depth: 1}}}
+      - {name: rel_depth5, mode: distributed, params: {perception: {proc_delay_ms: 130.0, scan_reliable: true, scan_depth: 5}, sim: {scan_reliable: true, scan_depth: 5}}}
+      - {name: rel_depth20, mode: distributed, params: {perception: {proc_delay_ms: 130.0, scan_reliable: true, scan_depth: 20}, sim: {scan_reliable: true, scan_depth: 20}}}
+
+  E4_link_delay:
+    title: "Ag gecikmesi: kontrol dongusu nerede kapanmali? DDS deadline ve veri yasi"
+    repeats: 1
+    runs:
+      - {name: edge_d0, mode: split_edge, link: {up.delay_ms: 0.0, down.delay_ms: 0.0}}
+      - {name: edge_d100, mode: split_edge, link: {up.delay_ms: 100.0, down.delay_ms: 100.0}}
+      - {name: edge_d200, mode: split_edge, link: {up.delay_ms: 200.0, down.delay_ms: 200.0}}
+      - {name: edge_d400, mode: split_edge, link: {up.delay_ms: 400.0, down.delay_ms: 400.0}}
+      - {name: cloud_d0, mode: split_cloud, link: {up.delay_ms: 0.0, down.delay_ms: 0.0}}
+      - {name: cloud_d50, mode: split_cloud, link: {up.delay_ms: 50.0, down.delay_ms: 50.0}}
+      - {name: cloud_d100, mode: split_cloud, link: {up.delay_ms: 100.0, down.delay_ms: 100.0}}
+      - {name: cloud_d200, mode: split_cloud, link: {up.delay_ms: 200.0, down.delay_ms: 200.0}}
+      - {name: cloud_d400, mode: split_cloud, link: {up.delay_ms: 400.0, down.delay_ms: 400.0}}
+      # yas kontrolu kapali: yalnizca varis gozcusu + DDS deadline (sabit gecikmeyi goremez)
+      - {name: cloud_d100_noage, mode: split_cloud, link: {up.delay_ms: 100.0, down.delay_ms: 100.0}, params: {guard: {use_age_checks: false}}}
+      - {name: cloud_d200_noage, mode: split_cloud, link: {up.delay_ms: 200.0, down.delay_ms: 200.0}, params: {guard: {use_age_checks: false}}}
+      - {name: cloud_d400_noage, mode: split_cloud, link: {up.delay_ms: 400.0, down.delay_ms: 400.0}, params: {guard: {use_age_checks: false}}}
+
+  E5_link_loss:
+    title: "Paket kaybi ve baglanti kesintisi"
+    repeats: 1
+    runs:
+      - {name: edge_loss10, mode: split_edge, link: {up.delay_ms: 20.0, down.delay_ms: 20.0, up.loss: 0.1, down.loss: 0.1}}
+      - {name: edge_loss30, mode: split_edge, link: {up.delay_ms: 20.0, down.delay_ms: 20.0, up.loss: 0.3, down.loss: 0.3}}
+      - {name: edge_loss60, mode: split_edge, link: {up.delay_ms: 20.0, down.delay_ms: 20.0, up.loss: 0.6, down.loss: 0.6}}
+      - {name: cloud_loss10, mode: split_cloud, link: {up.delay_ms: 20.0, down.delay_ms: 20.0, up.loss: 0.1, down.loss: 0.1}}
+      - {name: cloud_loss30, mode: split_cloud, link: {up.delay_ms: 20.0, down.delay_ms: 20.0, up.loss: 0.3, down.loss: 0.3}}
+      - {name: cloud_loss60, mode: split_cloud, link: {up.delay_ms: 20.0, down.delay_ms: 20.0, up.loss: 0.6, down.loss: 0.6}}
+      - name: edge_outage5s
+        mode: split_edge
+        link: {up.delay_ms: 20.0, down.delay_ms: 20.0}
+        faults:
+          - {t: 14.0, action: knob, target: link, set: {up.down: 1.0, down.down: 1.0}}
+          - {t: 19.0, action: knob, target: link, set: {up.down: 0.0, down.down: 0.0}}
+      - name: cloud_outage5s
+        mode: split_cloud
+        link: {up.delay_ms: 20.0, down.delay_ms: 20.0}
+        faults:
+          - {t: 14.0, action: knob, target: link, set: {up.down: 1.0, down.down: 1.0}}
+          - {t: 19.0, action: knob, target: link, set: {up.down: 0.0, down.down: 0.0}}
+
+  E6_bandwidth:
+    title: "Bant genisligi paylasimi: kuyruk boyu ve onceliklendirme"
+    repeats: 1
+    runs:
+      - {name: cloud_unlimited, mode: split_cloud, link: {up.delay_ms: 10.0, down.delay_ms: 10.0}}
+      - {name: cloud_300k_fifo_q64, mode: split_cloud, link: {up.delay_ms: 10.0, down.delay_ms: 10.0, up.rate_kbps: 300.0, up.queue_kb: 64.0}}
+      - {name: cloud_300k_fifo_q6, mode: split_cloud, link: {up.delay_ms: 10.0, down.delay_ms: 10.0, up.rate_kbps: 300.0, up.queue_kb: 6.0}}
+      - {name: cloud_300k_prio_q6, mode: split_cloud, link: {up.delay_ms: 10.0, down.delay_ms: 10.0, up.rate_kbps: 300.0, up.queue_kb: 6.0, up.priority: 1.0}}
+
+  E7_node_crash:
+    title: "Dugum cokmesi ve yeniden baslatma: tespit, guvenli tepki, toparlanma"
+    repeats: 1
+    runs:
+      - {name: kill_controller, mode: distributed, faults: [{t: 20.0, action: kill, node: controller}, {t: 25.0, action: start, node: controller}]}
+      - {name: kill_controller_noguard, mode: distributed, params: {guard: {enabled: false}}, faults: [{t: 20.0, action: kill, node: controller}, {t: 25.0, action: start, node: controller}]}
+      - {name: kill_localization, mode: distributed, faults: [{t: 20.0, action: kill, node: localization}, {t: 25.0, action: start, node: localization}]}
+      - {name: kill_localization_noguard, mode: distributed, params: {guard: {enabled: false}}, faults: [{t: 20.0, action: kill, node: localization}, {t: 25.0, action: start, node: localization}]}
+      - {name: kill_perception, mode: distributed, faults: [{t: 12.0, action: kill, node: perception}, {t: 27.0, action: start, node: perception}]}
+      - {name: kill_mapping, mode: distributed, faults: [{t: 20.0, action: kill, node: mapping}, {t: 25.0, action: start, node: mapping}]}
+      - {name: kill_planner, mode: distributed, faults: [{t: 20.0, action: kill, node: planner}, {t: 32.0, action: start, node: planner}]}
+      - {name: kill_mission, mode: distributed, faults: [{t: 20.0, action: kill, node: mission}, {t: 32.0, action: start, node: mission}]}
+      - {name: kill_guard_nowatchdog, mode: distributed, faults: [{t: 20.0, action: kill, node: guard}, {t: 25.0, action: start, node: guard}]}
+      - {name: kill_guard_basewatchdog, mode: distributed, params: {sim: {cmd_timeout_ms: 300.0}}, faults: [{t: 20.0, action: kill, node: guard}, {t: 25.0, action: start, node: guard}]}
+      - {name: freeze_controller, mode: distributed, faults: [{t: 20.0, action: freeze, node: controller}, {t: 23.0, action: unfreeze, node: controller}]}
+      - {name: freeze_localization, mode: distributed, faults: [{t: 20.0, action: freeze, node: localization}, {t: 23.0, action: unfreeze, node: localization}]}
+
+  E8_sensor_time:
+    title: "Sensor arizasi ve saat kaymasi (zaman senkronizasyonu)"
+    repeats: 1
+    runs:
+      - {name: lidar_dropout, mode: distributed, faults: [{t: 20.0, action: knob, target: sim, set: {scan_drop: 1.0}}, {t: 24.0, action: knob, target: sim, set: {scan_drop: 0.0}}]}
+      - {name: skew_0, mode: distributed}
+      - {name: skew_m100, mode: distributed, params: {sim: {scan_clock_offset_ms: -100.0}}}
+      - {name: skew_m250, mode: distributed, params: {sim: {scan_clock_offset_ms: -250.0}}}
+      - {name: skew_p100, mode: distributed, params: {sim: {scan_clock_offset_ms: 100.0}}}
+      - {name: skew_p250, mode: distributed, params: {sim: {scan_clock_offset_ms: 250.0}}}
+
+  E9_dds_vendor:
+    title: "DDS uygulamasi ve tasima katmani: Fast DDS (SHM / UDP) ve Cyclone DDS"
+    repeats: 3
+    runs:
+      - {name: fastdds, mode: distributed, rmw: rmw_fastrtps_cpp, env: {ROS_AUTOMATIC_DISCOVERY_RANGE: SUBNET}}
+      - {name: fastdds_udp, mode: distributed, rmw: rmw_fastrtps_cpp, env: {ROS_AUTOMATIC_DISCOVERY_RANGE: SUBNET, FASTDDS_BUILTIN_TRANSPORTS: UDPv4}}
+      - {name: cyclonedds, mode: distributed, rmw: rmw_cyclonedds_cpp}
+
+  E11_startup_discovery:
+    title: "Acilis kesfi: gorev, dugumler birbirini tam kesfetmeden baslarsa"
+    repeats: 3
+    runs:
+      - {name: fastdds_shm_ungated, mode: distributed, gate_start: false}
+      - {name: fastdds_udp_ungated, mode: distributed, gate_start: false, env: {FASTDDS_BUILTIN_TRANSPORTS: UDPv4}}
+      - {name: cyclonedds_ungated, mode: distributed, gate_start: false, rmw: rmw_cyclonedds_cpp}
+      - {name: fastdds_shm_gated, mode: distributed}
+
+  E10_cpu_contention:
+    title: "Islemci cekismesi: cekirdek kisiti, arka plan yuku ve surec onceligi"
+    repeats: 2
+    runs:
+      - {name: cores2_idle, mode: distributed, affinity: [2, 3], affinity_nodes: {sim: [0, 1], monitor: [0, 1]}}
+      - name: cores2_stress
+        mode: distributed
+        affinity: [2, 3]
+        affinity_nodes: {sim: [0, 1], monitor: [0, 1]}
+        faults: [{t: 3.0, action: stress, procs: 6}]
+      - name: cores2_stress_prio
+        mode: distributed
+        affinity: [2, 3]
+        affinity_nodes: {sim: [0, 1], monitor: [0, 1]}
+        priority: {guard: high, controller: high, localization: high}
+        faults: [{t: 3.0, action: stress, procs: 6}]

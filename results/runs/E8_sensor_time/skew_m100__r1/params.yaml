@@ -1,0 +1,11 @@
+sim:
+  ros__parameters:
+    publish_viz: false
+    scan_clock_offset_ms: -100.0
+mission:
+  ros__parameters:
+    waypoint_count: 3
+    autostart: false
+localization:
+  ros__parameters:
+    publish_tf: false

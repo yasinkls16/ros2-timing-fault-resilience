@@ -1,0 +1,35 @@
+{
+ "scenario": {
+  "waypoint_count": 3,
+  "duration_max": 100,
+  "name": "cloud_d200_noage__r1",
+  "mode": "split_cloud",
+  "link": {
+   "up.delay_ms": 200.0,
+   "down.delay_ms": 200.0
+  },
+  "params": {
+   "guard": {
+    "use_age_checks": false
+   }
+  }
+ },
+ "name": "cloud_d200_noage__r1",
+ "mode": "split_cloud",
+ "platform": "Windows-11-10.0.26200-SP0",
+ "python": "3.12.16",
+ "cpu_count": 20,
+ "rmw": "rmw_fastrtps_cpp",
+ "t_launch_ns": 1794745852050632700,
+ "shm_cleaned": 0,
+ "startup_restarts": 0,
+ "result": "done",
+ "mission": {
+  "state": "done",
+  "idx": 3,
+  "n": 3,
+  "elapsed": 45.3,
+  "t_start": 1794745860905326500
+ },
+ "wall_s": 54.47
+}

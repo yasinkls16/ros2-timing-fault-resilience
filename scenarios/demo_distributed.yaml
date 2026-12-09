@@ -1,0 +1,4 @@
+# Temel gosterim: dagitik yerlesim (dugum basina bir surec), hata yok, tam gorev.
+name: demo_distributed
+mode: distributed
+duration_max: 200

@@ -1,0 +1,26 @@
+{
+ "scenario": {
+  "waypoint_count": 3,
+  "duration_max": 100,
+  "name": "fastdds_shm_gated__r2",
+  "mode": "distributed"
+ },
+ "name": "fastdds_shm_gated__r2",
+ "mode": "distributed",
+ "platform": "Windows-11-10.0.26200-SP0",
+ "python": "3.12.16",
+ "cpu_count": 20,
+ "rmw": "rmw_fastrtps_cpp",
+ "t_launch_ns": 1794748865239473800,
+ "shm_cleaned": 1,
+ "startup_restarts": 0,
+ "result": "done",
+ "mission": {
+  "state": "done",
+  "idx": 3,
+  "n": 3,
+  "elapsed": 34.9,
+  "t_start": 1794748874315607300
+ },
+ "wall_s": 44.31
+}

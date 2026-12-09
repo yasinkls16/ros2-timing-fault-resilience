@@ -1,0 +1,44 @@
+{
+ "scenario": {
+  "waypoint_count": 3,
+  "duration_max": 100,
+  "name": "lidar_dropout__r1",
+  "mode": "distributed",
+  "faults": [
+   {
+    "t": 20.0,
+    "action": "knob",
+    "target": "sim",
+    "set": {
+     "scan_drop": 1.0
+    }
+   },
+   {
+    "t": 24.0,
+    "action": "knob",
+    "target": "sim",
+    "set": {
+     "scan_drop": 0.0
+    }
+   }
+  ]
+ },
+ "name": "lidar_dropout__r1",
+ "mode": "distributed",
+ "platform": "Windows-11-10.0.26200-SP0",
+ "python": "3.12.16",
+ "cpu_count": 20,
+ "rmw": "rmw_fastrtps_cpp",
+ "t_launch_ns": 1794747534302072900,
+ "shm_cleaned": 0,
+ "startup_restarts": 0,
+ "result": "done",
+ "mission": {
+  "state": "done",
+  "idx": 3,
+  "n": 3,
+  "elapsed": 40.1,
+  "t_start": 1794747543215979000
+ },
+ "wall_s": 48.95
+}

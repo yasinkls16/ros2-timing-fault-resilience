@@ -1,0 +1,50 @@
+{
+ "scenario": {
+  "waypoint_count": 3,
+  "duration_max": 100,
+  "name": "cloud_outage5s__r1",
+  "mode": "split_cloud",
+  "link": {
+   "up.delay_ms": 20.0,
+   "down.delay_ms": 20.0
+  },
+  "faults": [
+   {
+    "t": 14.0,
+    "action": "knob",
+    "target": "link",
+    "set": {
+     "up.down": 1.0,
+     "down.down": 1.0
+    }
+   },
+   {
+    "t": 19.0,
+    "action": "knob",
+    "target": "link",
+    "set": {
+     "up.down": 0.0,
+     "down.down": 0.0
+    }
+   }
+  ]
+ },
+ "name": "cloud_outage5s__r1",
+ "mode": "split_cloud",
+ "platform": "Windows-11-10.0.26200-SP0",
+ "python": "3.12.16",
+ "cpu_count": 20,
+ "rmw": "rmw_fastrtps_cpp",
+ "t_launch_ns": 1794746473849562900,
+ "shm_cleaned": 0,
+ "startup_restarts": 1,
+ "result": "done",
+ "mission": {
+  "state": "done",
+  "idx": 3,
+  "n": 3,
+  "elapsed": 42.0,
+  "t_start": 1794746490896763400
+ },
+ "wall_s": 58.95
+}

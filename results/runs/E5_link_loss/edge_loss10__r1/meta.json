@@ -1,0 +1,32 @@
+{
+ "scenario": {
+  "waypoint_count": 3,
+  "duration_max": 100,
+  "name": "edge_loss10__r1",
+  "mode": "split_edge",
+  "link": {
+   "up.delay_ms": 20.0,
+   "down.delay_ms": 20.0,
+   "up.loss": 0.1,
+   "down.loss": 0.1
+  }
+ },
+ "name": "edge_loss10__r1",
+ "mode": "split_edge",
+ "platform": "Windows-11-10.0.26200-SP0",
+ "python": "3.12.16",
+ "cpu_count": 20,
+ "rmw": "rmw_fastrtps_cpp",
+ "t_launch_ns": 1794746028921992400,
+ "shm_cleaned": 0,
+ "startup_restarts": 0,
+ "result": "done",
+ "mission": {
+  "state": "done",
+  "idx": 3,
+  "n": 3,
+  "elapsed": 35.3,
+  "t_start": 1794746037754803000
+ },
+ "wall_s": 44.19
+}

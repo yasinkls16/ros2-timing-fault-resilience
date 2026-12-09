@@ -1,0 +1,15 @@
+group,rmw,size,rate_hz,reliability,depth,sub_proc_ms,received,sent,loss_pct,lat_mean_ms,lat_p50_ms,lat_p99_ms,lat_max_ms,throughput_mbps
+A_payload,rmw_fastrtps_cpp,1000,50.0,BEST_EFFORT,10,0.0,200,200,0.0,0.47,0.459,0.811,3.476,0.4
+A_payload,rmw_fastrtps_cpp,1000,50.0,RELIABLE,10,0.0,200,200,0.0,0.44,0.423,0.706,0.924,0.4
+A_payload,rmw_fastrtps_cpp,64000,50.0,BEST_EFFORT,10,0.0,200,200,0.0,0.491,0.476,0.828,1.165,25.6
+A_payload,rmw_fastrtps_cpp,64000,50.0,RELIABLE,10,0.0,200,200,0.0,0.52,0.509,1.105,1.139,25.6
+A_payload,rmw_fastrtps_cpp,512000,50.0,BEST_EFFORT,10,0.0,200,200,0.0,1.15,1.151,1.789,2.117,204.8
+A_payload,rmw_fastrtps_cpp,512000,50.0,RELIABLE,10,0.0,200,200,0.0,0.835,0.797,1.422,1.696,204.8
+A_payload,rmw_fastrtps_cpp,2000000,50.0,BEST_EFFORT,10,0.0,170,200,15.0,2.671,2.577,3.891,4.006,683.417
+A_payload,rmw_fastrtps_cpp,2000000,50.0,RELIABLE,10,0.0,200,200,0.0,7.006,2.826,26.784,28.262,800.0
+B_slow_sub,rmw_fastrtps_cpp,1000,100.0,BEST_EFFORT,1,30.0,131,400,67.25,5.044,4.93,10.212,15.291,0.262
+B_slow_sub,rmw_fastrtps_cpp,1000,100.0,BEST_EFFORT,10,30.0,140,400,65.0,101.459,95.754,272.047,301.254,0.28
+B_slow_sub,rmw_fastrtps_cpp,1000,100.0,BEST_EFFORT,100,30.0,230,400,42.5,1343.592,998.532,3026.656,3073.837,0.46
+B_slow_sub,rmw_fastrtps_cpp,1000,100.0,RELIABLE,1,30.0,131,400,67.25,5.027,5.054,10.041,12.861,0.262
+B_slow_sub,rmw_fastrtps_cpp,1000,100.0,RELIABLE,10,30.0,140,400,65.0,100.535,94.999,263.427,292.199,0.28
+B_slow_sub,rmw_fastrtps_cpp,1000,100.0,RELIABLE,100,30.0,230,400,42.5,1346.524,998.261,3036.312,3084.51,0.46
